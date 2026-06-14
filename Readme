@@ -1,0 +1,123 @@
+
+## 🚀 How to Run
+# ⚡ In Terminal just run this
+
+g++ -std=c++17 -O2 -o jsrun main.cpp
+./jsrun
+
+
+# ⚡ JS Interpreter — Thunder Hackathon 2.0
+
+A JavaScript interpreter written from scratch in **C++17**, with no external libraries.
+
+## 🏗️ Architecture
+
+```
+Source Code (JS)
+      │
+      ▼
+   Lexer          → Tokenizes the source into a token stream
+      │
+      ▼
+   Parser         → Builds an Abstract Syntax Tree (AST)
+      │
+      ▼
+  Interpreter     → Tree-walk evaluator with an environment chain
+      │
+      ▼
+   Output (stdout)
+```
+
+### Files
+| File | Role |
+|---|---|
+| `lexer.h` | Tokenizer — handles all JS tokens including template strings, `...` spread, `**` power |
+| `ast.h` | All AST node types (30+ node kinds) |
+| `parser.h` | Recursive-descent / Pratt parser |
+| `value.h` | `Value` type (number, string, bool, null, undefined, array, object, function), `Environment` |
+| `interpreter.h` | Tree-walk evaluator, all built-in methods |
+| `main.cpp` | Entry point — reads from file or stdin |
+
+## 🚀 How to Run
+# ⚡ In Terminal just run this
+
+g++ -std=c++17 -O2 -o jsrun main.cpp
+./jsrun
+
+old method 
+<!-- ### Compile
+```bash
+g++ -std=c++17 -O2 -o jsrun main.cpp
+``` -->
+
+<!-- ### Run a JS file
+```bash
+./jsrun script.js
+```
+
+### Run via stdin
+```bash
+echo 'console.log("Hello, World!");' | ./jsrun
+```
+or
+```bash
+cat script.js | ./jsrun
+``` -->
+
+## ✅ Supported Features
+
+### Variables & Types
+- `let`, `const`, `var` declarations
+- `number`, `string`, `boolean`, `null`, `undefined`, `array`, `object`, `function`
+- Type coercion (`==`, `+` with strings)
+- `typeof` operator
+
+### Operators
+- Arithmetic: `+`, `-`, `*`, `/`, `%`, `**`
+- Comparison: `==`, `!=`, `===`, `!==`, `<`, `>`, `<=`, `>=`
+- Logical: `&&`, `||`, `!`
+- Assignment: `=`, `+=`, `-=`, `*=`, `/=`, `%=`
+- Increment/Decrement: `++`, `--` (prefix & postfix)
+- Ternary: `? :`
+- Spread: `...`
+
+### Control Flow
+- `if / else if / else`
+- `while`, `do...while`
+- `for` (standard, `for...of`, `for...in`)
+- `switch / case / default / break`
+- `break`, `continue`
+
+### Functions
+- Function declarations (with hoisting)
+- Function expressions
+- Arrow functions (`=>`) — single param, multi-param, block body, expression body
+- Rest parameters (`...args`)
+- Closures
+- Recursion
+- Callback functions
+
+### Arrays & Methods
+`push`, `pop`, `shift`, `unshift`, `reverse`, `sort`, `join`, `indexOf`, `includes`,
+`slice`, `splice`, `concat`, `map`, `filter`, `reduce`, `find`, `findIndex`,
+`some`, `every`, `forEach`, `flat`, `fill`
+
+### String Methods
+`toUpperCase`, `toLowerCase`, `trim`, `trimStart`, `trimEnd`, `split`, `slice`,
+`substring`, `indexOf`, `lastIndexOf`, `includes`, `startsWith`, `endsWith`,
+`replace`, `replaceAll`, `repeat`, `padStart`, `padEnd`, `charAt`, `charCodeAt`, `concat`
+
+### Built-in Objects
+- **Math**: `floor`, `ceil`, `round`, `abs`, `sqrt`, `pow`, `max`, `min`, `log`, `sin`, `cos`, `trunc`, `random`, `PI`, `E`
+- **console**: `log`, `error`
+- **Global**: `parseInt`, `parseFloat`, `isNaN`, `isFinite`, `Number`, `String`, `Boolean`, `Array`
+
+## 🧪 Test Cases (All Pass ✅)
+
+| TC | Test | Status |
+|---|---|---|
+| TC-1 | Odd/Even Checker | ✅ |
+| TC-2 | Triangle Pattern | ✅ |
+| TC-3 | Armstrong Number | ✅ |
+| TC-4 | Array Reverse | ✅ |
+| TC-5 | String Palindrome | ✅ |
