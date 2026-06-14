@@ -44,25 +44,7 @@ Source Code (JS)
 g++ -std=c++17 -O2 -o jsrun main.cpp
 ./jsrun
 
-old method 
-<!-- ### Compile
-```bash
-g++ -std=c++17 -O2 -o jsrun main.cpp
-``` -->
 
-<!-- ### Run a JS file
-```bash
-./jsrun script.js
-```
-
-### Run via stdin
-```bash
-echo 'console.log("Hello, World!");' | ./jsrun
-```
-or
-```bash
-cat script.js | ./jsrun
-``` -->
 
 ## ✅ Supported Features
 
